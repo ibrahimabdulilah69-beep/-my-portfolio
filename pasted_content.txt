@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture & Design Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <h1 id="brandName">IBRAHIM</h1>
+        <p id="brandTagline">Architecture & Design</p>
+      </div>
+
+      <div class="nav-right">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false">AR</button>
+        </div>
+
+        <ul class="nav-links" aria-label="Primary navigation">
+          <li><a href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><button class="admin-btn" type="button" id="openAdminBtn">Admin</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 id="heroTitle">IBRAHIM AL-KUMAIM </h1>
+        <p id="heroSubtitle">Architecture & Design Excellence</p>
+        <a href="#portfolio" class="cta-button" id="heroCta" data-i18n="hero.cta">View My Work</a>
+      </div>
+      <div class="hero-image">
+        <img id="heroImage" alt="Hero Background" src="hero-background.jpg" />
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <h2 id="portfolioHeading" data-i18n="portfolio.heading">Featured Projects</h2>
+        <div class="portfolio-grid" id="portfolioGrid" aria-live="polite"></div>
+        <div id="portfolioEmpty" class="portfolio-empty" role="status" aria-live="polite" hidden>
+          <span data-i18n="portfolio.empty">No projects yet. Add one from the Admin panel.</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="projectModal" class="modal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-label="Project details">
+        <button class="close" type="button" id="projectModalClose" aria-label="Close project modal">&times;</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-image">
+            <img id="profileImage" alt="Profile" src="" />
+          </div>
+          <div class="about-text">
+            <h2 id="aboutHeading" data-i18n="about.heading">About Me</h2>
+            <p id="bioText"></p>
+
+            <div class="expertise">
+              <h3 id="expertiseHeading" data-i18n="about.expertise">Expertise</h3>
+              <ul id="expertiseList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 id="contactHeading" data-i18n="contact.heading">Get In Touch</h2>
+
+        <div class="contact-content">
+          <div class="contact-info">
+            <div class="info-item">
+              <h3 id="contactEmailLabel" data-i18n="contact.emailLabel">Email</h3>
+              <p id="contactEmail"></p>
+            </div>
+            <div class="info-item">
+              <h3 id="contactPhoneLabel" data-i18n="contact.phoneLabel">Phone</h3>
+              <p id="contactPhone"></p>
+            </div>
+            <div class="info-item">
+              <h3 id="contactLocationLabel" data-i18n="contact.locationLabel">Location</h3>
+              <p id="contactLocation"></p>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form" autocomplete="on">
+            <input type="text" id="contactName" placeholder="Your Name" required />
+            <input type="email" id="contactEmailInput" placeholder="Your Email" required />
+            <input type="text" id="contactSubject" placeholder="Subject" required />
+            <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="submit-btn" id="contactSubmitBtn" data-i18n="contact.send">Send Message</button>
+            <div class="contact-status" id="contactStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p id="footerText">&copy; <span id="footerYear">2026</span> Ibrahim Al-Rumaihi. All rights reserved.</p>
+      <div class="social-links" id="socialLinks"></div>
+    </div>
+  </footer>
+
+  <!-- Owner Admin Panel -->
+  <section id="adminPanel" class="admin-panel hidden" aria-hidden="true">
+    <div class="admin-header">
+      <h2 id="adminTitle" data-i18n="admin.title">Admin Panel</h2>
+      <button class="close-admin" type="button" id="closeAdminBtn" aria-label="Close admin panel">&times;</button>
+    </div>
+
+    <div class="admin-tabs" role="tablist" aria-label="Admin tabs">
+      <button class="tab-btn active" type="button" data-tab="hero" role="tab" aria-selected="true" data-i18n="admin.tab.hero">Hero</button>
+      <button class="tab-btn" type="button" data-tab="projects" role="tab" aria-selected="false" data-i18n="admin.tab.projects">Projects</button>
+      <button class="tab-btn" type="button" data-tab="about" role="tab" aria-selected="false" data-i18n="admin.tab.about">About</button>
+      <button class="tab-btn" type="button" data-tab="contact" role="tab" aria-selected="false" data-i18n="admin.tab.contact">Contact</button>
+      <button class="tab-btn" type="button" data-tab="settings" role="tab" aria-selected="false" data-i18n="admin.tab.settings">Settings</button>
+    </div>
+
+    <!-- Hero Tab -->
+    <div class="tab-content active" data-tab-content="hero">
+      <h3 data-i18n="admin.hero.heading">Edit Hero Section</h3>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="editHeroTitleEn">Hero Title (EN)</label>
+          <input type="text" id="editHeroTitleEn" />
+        </div>
+        <div class="form-group">
+          <label for="editHeroTitleAr">Hero Title (AR)</label>
+          <input type="text" id="editHeroTitleAr" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="editHeroSubtitleEn">Hero Subtitle (EN)</label>
+          <input type="text" id="editHeroSubtitleEn" />
+        </div>
+        <div class="form-group">
+          <label for="editHeroSubtitleAr">Hero Subtitle (AR)</label>
+          <input type="text" id="editHeroSubtitleAr" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="editHeroImage">Hero Image</label>
+        <input type="file" id="editHeroImage" accept="image/*" />
+        <small>Current: <span id="heroImageName"></span></small>
+        <button type="button" class="danger-link" id="resetHeroImageBtn">Reset to default</button>
+      </div>
+
+      <button class="save-btn" type="button" id="saveHeroBtn" data-i18n="admin.save">Save Hero</button>
+    </div>
+
+    <!-- Projects Tab -->
+    <div class="tab-content" data-tab-content="projects">
+      <h3 data-i18n="admin.projects.heading">Manage Projects</h3>
+
+      <div class="admin-inline-actions">
+        <button class="add-btn" type="button" id="addNewProjectBtn">+ Add New Project</button>
+      </div>
+
+      <div id="projectsList" class="projects-admin-list"></div>
+
+      <div class="admin-hint" data-i18n="admin.projects.hint">
+        Tip: Assign each project to a template (card layout).
+      </div>
+    </div>
+
+    <!-- About Tab -->
+    <div class="tab-content" data-tab-content="about">
+      <h3 data-i18n="admin.about.heading">Edit About Section</h3>
+
+      <div class="form-group">
+        <label for="editBioEn">Bio (EN)</label>
+        <textarea id="editBioEn" rows="5"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="editBioAr">Bio (AR)</label>
+        <textarea id="editBioAr" rows="5"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="editProfileImage">Profile Image</label>
+        <input type="file" id="editProfileImage" accept="image/*" />
+        <small>Current: <span id="profileImageName"></span></small>
+        <button type="button" class="danger-link" id="resetProfileImageBtn">Reset to default</button>
+      </div>
+
+      <div class="form-group">
+        <label for="editExpertiseEn">Expertise (comma-separated, EN)</label>
+        <textarea id="editExpertiseEn" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="editExpertiseAr">Expertise (comma-separated, AR)</label>
+        <textarea id="editExpertiseAr" rows="3"></textarea>
+      </div>
+
+      <button class="save-btn" type="button" id="saveAboutBtn" data-i18n="admin.save">Save About</button>
+    </div>
+
+    <!-- Contact Tab -->
+    <div class="tab-content" data-tab-content="contact">
+      <h3 data-i18n="admin.contact.heading">Edit Contact Information</h3>
+
+      <div class="form-group">
+        <label for="editContactEmail">Email</label>
+        <input type="email" id="editContactEmail" />
+      </div>
+
+      <div class="form-group">
+        <label for="editContactPhone">Phone</label>
+        <input type="tel" id="editContactPhone" />
+      </div>
+
+      <div class="form-group">
+        <label for="editContactLocation">Location</label>
+        <input type="text" id="editContactLocation" />
+      </div>
+
+      <button class="save-btn" type="button" id="saveContactBtn" data-i18n="admin.save">Save Contact</button>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content" data-tab-content="settings">
+      <h3 data-i18n="admin.settings.heading">Settings</h3>
+
+      <div class="form-group">
+        <label for="adminPasswordInput">Admin password</label>
+        <input type="password" id="adminPasswordInput" placeholder="Set/Change admin password" />
+        <small class="muted" data-i18n="admin.settings.passwordHint">
+          Stored locally in your browser. Default password is <b>admin</b>.
+        </small>
+      </div>
+
+      <div class="admin-inline-actions">
+        <button class="save-btn" type="button" id="savePasswordBtn" data-i18n="admin.save">Save Password</button>
+        <button class="danger-btn" type="button" id="resetAllBtn" data-i18n="admin.resetAll">Reset All Website Content</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Password Modal -->
+  <div id="passwordModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Admin access">
+      <button class="close" type="button" id="passwordModalClose" aria-label="Close password modal">&times;</button>
+      <h2 id="passwordModalTitle" data-i18n="admin.password.title">Admin Access</h2>
+      <input type="password" id="adminPassword" placeholder="Enter admin password" />
+      <div class="modal-buttons">
+        <button type="button" class="save-btn" id="enterAdminBtn" data-i18n="admin.enter">Enter</button>
+        <button type="button" class="ghost-btn" id="cancelPasswordBtn" data-i18n="admin.cancel">Cancel</button>
+      </div>
+      <div class="admin-error" id="adminError" role="alert" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

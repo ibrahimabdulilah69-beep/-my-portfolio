@@ -1,0 +1,1159 @@
+/* eslint-disable no-undef */
+(() => {
+  'use strict';
+
+  const STORAGE_KEYS = {
+    lang: 'site.lang',
+    password: 'site.adminPassword',
+    hero: 'site.hero',
+    about: 'site.about',
+    contact: 'site.contact',
+    projects: 'site.projects',
+    contactMessages: 'site.contact.messages',
+  };
+
+  const DEFAULTS = {
+    password: 'admin',
+    hero: {
+      titleEn: 'IBRAHIM AL-KUMAIM',
+      titleAr: 'إبراهيم الكُمَيم',
+      subtitleEn: 'Architecture & Design Excellence',
+      subtitleAr: 'تميّز في التصميم المعماري',
+      imageDataUrl: '',
+    },
+    about: {
+      bioEn:
+        'We design spaces that balance functionality, aesthetics, and timeless materials—tailored to your needs.',
+      bioAr:
+        'نصمّم مساحات تجمع بين الوظيفة والجمال والمواد ذات الطابع الخالد—بما يناسب احتياجاتك.',
+      profileImageDataUrl: '',
+      expertiseEn: ['Architecture', 'Interiors', 'Design Strategy'],
+      expertiseAr: ['الهندسة المعمارية', 'التصميم الداخلي', 'استراتيجيات التصميم'],
+    },
+    contact: {
+      email: 'hello@example.com',
+      phone: '+123456789',
+      location: 'Your City',
+    },
+    projects: [],
+  };
+
+  const TRANSLATIONS = {
+    en: {
+      'nav.home': 'Home',
+      'nav.portfolio': 'Portfolio',
+      'nav.about': 'About',
+      'nav.contact': 'Contact',
+      'nav.admin': 'Admin',
+
+      'hero.cta': 'View My Work',
+
+      'portfolio.heading': 'Featured Projects',
+      'portfolio.empty': 'No projects yet. Add one from the Admin panel.',
+
+      'about.heading': 'About Me',
+      'about.expertise': 'Expertise',
+
+      'contact.heading': 'Get In Touch',
+      'contact.emailLabel': 'Email',
+      'contact.phoneLabel': 'Phone',
+      'contact.locationLabel': 'Location',
+      'contact.send': 'Send Message',
+
+      'admin.title': 'Admin Panel',
+      'admin.save': 'Save',
+      'admin.resetAll': 'Reset All Website Content',
+
+      'admin.hero.heading': 'Edit Hero Section',
+      'admin.projects.heading': 'Manage Projects',
+      'admin.projects.hint': 'Tip: Assign each project to a template (card layout).',
+
+      'admin.about.heading': 'Edit About Section',
+      'admin.contact.heading': 'Edit Contact Information',
+      'admin.settings.heading': 'Settings',
+      'admin.settings.passwordHint':
+        'Stored locally in your browser. Default password is admin.',
+
+      'admin.password.title': 'Admin Access',
+      'admin.enter': 'Enter',
+      'admin.cancel': 'Cancel',
+
+      'admin.tab.hero': 'Hero',
+      'admin.tab.projects': 'Projects',
+      'admin.tab.about': 'About',
+      'admin.tab.contact': 'Contact',
+      'admin.tab.settings': 'Settings',
+
+      'admin.password.error': 'Incorrect password. Try again.',
+      'admin.password.saved': 'Password saved.',
+      'admin.reset.ok': 'Site content reset.',
+      'admin.contact.sent': 'Message saved locally. We will get back to you soon.',
+      'admin.contact.error': 'Please fill out all fields.',
+
+      'admin.project.add': '+ Add New Project',
+      'admin.project.titleEn': 'Project Title (EN)',
+      'admin.project.titleAr': 'Project Title (AR)',
+      'admin.project.categoryEn': 'Category (EN)',
+      'admin.project.categoryAr': 'Category (AR)',
+      'admin.project.descriptionEn': 'Description (EN)',
+      'admin.project.descriptionAr': 'Description (AR)',
+      'admin.project.image': 'Project Image',
+      'admin.project.save': 'Save Project',
+      'admin.project.close': 'Close',
+
+      'modal.close': 'Close',
+      'portfolio.card.details': 'View details',
+    },
+
+    ar: {
+      'nav.home': 'الرئيسية',
+      'nav.portfolio': 'الأعمال',
+      'nav.about': 'نبذة',
+      'nav.contact': 'تواصل معنا',
+      'nav.admin': 'إدارة',
+
+      'hero.cta': 'اعرض أعمالي',
+
+      'portfolio.heading': 'مشاريع مميزة',
+      'portfolio.empty': 'لا توجد مشاريع بعد. أضف مشروعاً من لوحة الإدارة.',
+
+      'about.heading': 'من أنا',
+      'about.expertise': 'مجالات الخبرة',
+
+      'contact.heading': 'تواصل معنا',
+      'contact.emailLabel': 'البريد الإلكتروني',
+      'contact.phoneLabel': 'الهاتف',
+      'contact.locationLabel': 'الموقع',
+      'contact.send': 'إرسال',
+
+      'admin.title': 'لوحة الإدارة',
+      'admin.save': 'حفظ',
+      'admin.resetAll': 'إعادة تعيين كل محتوى الموقع',
+
+      'admin.hero.heading': 'تعديل قسم الواجهة',
+      'admin.projects.heading': 'إدارة المشاريع',
+      'admin.projects.hint': 'تلميح: اربط كل مشروع بقالب (تصميم البطاقة).',
+
+      'admin.about.heading': 'تعديل قسم من أنا',
+      'admin.contact.heading': 'تعديل بيانات التواصل',
+      'admin.settings.heading': 'الإعدادات',
+      'admin.settings.passwordHint':
+        'يتم حفظ كلمة المرور محلياً في المتصفح. كلمة المرور الافتراضية: admin.',
+
+      'admin.password.title': 'دخول الإدارة',
+      'admin.enter': 'دخول',
+      'admin.cancel': 'إلغاء',
+
+      'admin.tab.hero': 'واجهة',
+      'admin.tab.projects': 'مشاريع',
+      'admin.tab.about': 'من أنا',
+      'admin.tab.contact': 'تواصل',
+      'admin.tab.settings': 'إعدادات',
+
+      'admin.password.error': 'كلمة المرور غير صحيحة. حاول مرة أخرى.',
+      'admin.password.saved': 'تم حفظ كلمة المرور.',
+      'admin.reset.ok': 'تمت إعادة تعيين المحتوى.',
+      'admin.contact.sent': 'تم حفظ رسالتك محلياً. سنعود لك قريباً.',
+      'admin.contact.error': 'يرجى تعبئة جميع الحقول.',
+
+      'admin.project.add': '+ إضافة مشروع جديد',
+      'admin.project.titleEn': 'عنوان المشروع (EN)',
+      'admin.project.titleAr': 'عنوان المشروع (AR)',
+      'admin.project.categoryEn': 'التصنيف (EN)',
+      'admin.project.categoryAr': 'التصنيف (AR)',
+      'admin.project.descriptionEn': 'وصف (EN)',
+      'admin.project.descriptionAr': 'وصف (AR)',
+      'admin.project.image': 'صورة المشروع',
+      'admin.project.save': 'حفظ المشروع',
+      'admin.project.close': 'إغلاق',
+
+      'modal.close': 'إغلاق',
+      'portfolio.card.details': 'عرض التفاصيل',
+    },
+  };
+
+  const state = {
+    lang: 'en',
+    i18nMap: TRANSLATIONS.en,
+    isAdminOpen: false,
+    isAdminAuthenticated: false,
+  };
+
+  function getEl(id) {
+    return document.getElementById(id);
+  }
+
+  function safeParseJSON(value, fallback) {
+    try {
+      const v = JSON.parse(value);
+      return v ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function getStored(key) {
+    const raw = localStorage.getItem(key);
+    if (raw == null) return null;
+    return raw;
+  }
+
+  function cryptoRandomId() {
+    if (window.crypto?.getRandomValues) {
+      const arr = new Uint32Array(2);
+      window.crypto.getRandomValues(arr);
+      return `${arr[0].toString(16)}${arr[1].toString(16)}`;
+    }
+    return `id_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+  }
+
+  function readModel() {
+    const heroRaw = getStored(STORAGE_KEYS.hero);
+    const aboutRaw = getStored(STORAGE_KEYS.about);
+    const contactRaw = getStored(STORAGE_KEYS.contact);
+    const projectsRaw = getStored(STORAGE_KEYS.projects);
+    const passwordRaw = getStored(STORAGE_KEYS.password);
+
+    const hero = heroRaw ? safeParseJSON(heroRaw, DEFAULTS.hero) : DEFAULTS.hero;
+    const about = aboutRaw ? safeParseJSON(aboutRaw, DEFAULTS.about) : DEFAULTS.about;
+    const contact = contactRaw ? safeParseJSON(contactRaw, DEFAULTS.contact) : DEFAULTS.contact;
+    const projects = projectsRaw ? safeParseJSON(projectsRaw, DEFAULTS.projects) : DEFAULTS.projects;
+    const password = passwordRaw ? String(passwordRaw) : DEFAULTS.password;
+
+    return { hero, about, contact, projects, password };
+  }
+
+  function writeModel(partial) {
+    if (partial.hero) localStorage.setItem(STORAGE_KEYS.hero, JSON.stringify(partial.hero));
+    if (partial.about) localStorage.setItem(STORAGE_KEYS.about, JSON.stringify(partial.about));
+    if (partial.contact) localStorage.setItem(STORAGE_KEYS.contact, JSON.stringify(partial.contact));
+    if (partial.projects) localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(partial.projects));
+    if (partial.password) localStorage.setItem(STORAGE_KEYS.password, String(partial.password));
+  }
+
+  function setDirAndClass(lang) {
+    const html = document.documentElement;
+    const rtl = lang === 'ar';
+    html.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+    document.body.classList.toggle('rtl', rtl);
+    document.documentElement.classList.toggle('rtl', rtl);
+  }
+
+  function applyI18n() {
+    const all = document.querySelectorAll('[data-i18n]');
+    all.forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (!key) return;
+
+      const value = state.i18nMap[key] ?? TRANSLATIONS.en[key] ?? key;
+      const tag = el.tagName?.toLowerCase();
+      if (tag === 'input') {
+        if (el.type === 'text' || el.type === 'email' || el.type === 'password') {
+          el.placeholder = value;
+        }
+      } else if (tag === 'button' || tag === 'a' || tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'p' || tag === 'label') {
+        el.textContent = value;
+      } else {
+        el.textContent = value;
+      }
+    });
+
+    const yearSpan = getEl('footerYear');
+    if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
+  }
+
+  function setLanguage(nextLang) {
+    const lang = nextLang === 'ar' ? 'ar' : 'en';
+    state.lang = lang;
+    state.i18nMap = TRANSLATIONS[lang];
+    localStorage.setItem(STORAGE_KEYS.lang, lang);
+
+    // Toggle aria-pressed on language buttons
+    const buttons = document.querySelectorAll('.lang-btn[data-lang]');
+    buttons.forEach((btn) => {
+      const isThis = btn.getAttribute('data-lang') === lang;
+      btn.setAttribute('aria-pressed', isThis ? 'true' : 'false');
+    });
+
+    setDirAndClass(lang);
+    applyI18n();
+
+    renderHeroFromStorage();
+    renderAboutFromStorage();
+    renderContactFromStorage();
+    renderPortfolioFromStorage();
+
+    if (state.isAdminOpen) {
+      renderAdminFieldsFromStorage();
+    }
+    if (state.isAdminAuthenticated) {
+      renderAdminSettingsHint();
+    }
+  }
+
+  function setText(id, value) {
+    const el = getEl(id);
+    if (el) el.textContent = value ?? '';
+  }
+
+  function renderHeroFromStorage() {
+    const { hero } = readModel();
+    const isAr = state.lang === 'ar';
+    setText('heroTitle', isAr ? hero.titleAr : hero.titleEn);
+    setText('heroSubtitle', isAr ? hero.subtitleAr : hero.subtitleEn);
+
+    const img = getEl('heroImage');
+    if (img) img.src = hero.imageDataUrl || 'hero-background.jpg';
+  }
+
+  function parseCommaList(value) {
+    if (!value) return [];
+    if (Array.isArray(value)) return value;
+    return String(value)
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+
+  function renderAboutFromStorage() {
+    const { about } = readModel();
+    const isAr = state.lang === 'ar';
+    setText('bioText', isAr ? about.bioAr : about.bioEn);
+
+    const img = getEl('profileImage');
+    if (img) img.src = about.profileImageDataUrl || '';
+
+    const list = getEl('expertiseList');
+    if (!list) return;
+
+    list.innerHTML = '';
+    const expertise = isAr ? about.expertiseAr : about.expertiseEn;
+    const items = Array.isArray(expertise) ? expertise : [];
+    items.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  }
+
+  function renderContactFromStorage() {
+    const { contact } = readModel();
+    setText('contactEmail', contact.email || '');
+    setText('contactPhone', contact.phone || '');
+    setText('contactLocation', contact.location || '');
+  }
+
+  function createFallbackProject(projectIndex) {
+    return {
+      id: cryptoRandomId(),
+      titleEn: `Project ${projectIndex + 1}`,
+      titleAr: `مشروع ${projectIndex + 1}`,
+      categoryEn: 'Category',
+      categoryAr: 'تصنيف',
+      descriptionEn: 'Project description',
+      descriptionAr: 'وصف المشروع',
+      imageDataUrl: '',
+    };
+  }
+
+  function renderPortfolioFromStorage() {
+    const { projects } = readModel();
+    const grid = getEl('portfolioGrid');
+    const empty = getEl('portfolioEmpty');
+    if (!grid || !empty) return;
+
+    const list = Array.isArray(projects) ? projects : [];
+    grid.innerHTML = '';
+
+    empty.hidden = list.length > 0;
+
+    list.forEach((p, index) => {
+      const project = {
+        ...createFallbackProject(index),
+        ...p,
+        id: p.id ?? cryptoRandomId(),
+      };
+
+      const card = document.createElement('article');
+      card.className = 'portfolio-card';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', state.i18nMap['portfolio.card.details'] || 'Details');
+
+      const imgWrap = document.createElement('div');
+      const img = document.createElement('img');
+      img.alt = project.titleEn || 'Project';
+      img.src = project.imageDataUrl || '';
+      img.onerror = () => {
+        img.src = '';
+      };
+      imgWrap.appendChild(img);
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+
+      const h3 = document.createElement('h3');
+      h3.textContent = state.lang === 'ar' ? project.titleAr : project.titleEn;
+
+      const category = document.createElement('span');
+      category.className = 'category';
+      category.textContent = state.lang === 'ar' ? project.categoryAr : project.categoryEn;
+
+      const desc = document.createElement('p');
+      desc.textContent = state.lang === 'ar' ? project.descriptionAr : project.descriptionEn;
+
+      body.appendChild(h3);
+      body.appendChild(category);
+      body.appendChild(desc);
+
+      card.appendChild(imgWrap);
+      card.appendChild(body);
+
+      const onOpen = () => openProjectModal(project);
+      card.addEventListener('click', onOpen);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') onOpen();
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function closeModal(modalEl) {
+    if (!modalEl) return;
+    modalEl.classList.remove('active');
+    modalEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function openProjectModal(project) {
+    const modal = getEl('projectModal');
+    const body = getEl('modalBody');
+    const closeBtn = getEl('projectModalClose');
+    if (!modal || !body) return;
+
+    const isAr = state.lang === 'ar';
+    const title = isAr ? project.titleAr : project.titleEn;
+    const category = isAr ? project.categoryAr : project.categoryEn;
+    const description = isAr ? project.descriptionAr : project.descriptionEn;
+
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+
+    body.innerHTML = '';
+
+    const wrapper = document.createElement('div');
+    wrapper.style.display = 'grid';
+    wrapper.style.gridTemplateColumns = '1fr 1fr';
+    wrapper.style.gap = '18px';
+    wrapper.style.alignItems = 'start';
+
+    const imgCol = document.createElement('div');
+    const img = document.createElement('img');
+    img.alt = title || 'Project';
+    img.style.width = '100%';
+    img.style.borderRadius = '12px';
+    img.style.border = '1px solid rgba(212, 175, 55, 0.22)';
+    img.style.background = 'rgba(255,255,255,0.03)';
+    img.src = project.imageDataUrl || '';
+    imgCol.appendChild(img);
+
+    const textCol = document.createElement('div');
+    textCol.style.display = 'grid';
+    textCol.style.gap = '12px';
+
+    const h2 = document.createElement('h2');
+    h2.textContent = title || '';
+    h2.style.color = 'var(--primary-color)';
+    h2.style.fontSize = '28px';
+    h2.style.fontWeight = '900';
+
+    const cat = document.createElement('div');
+    cat.textContent = category || '';
+    cat.style.display = 'inline-block';
+    cat.style.background = 'rgba(68, 68, 68, 0.9)';
+    cat.style.padding = '6px 12px';
+    cat.style.borderRadius = '999px';
+    cat.style.fontWeight = '900';
+    cat.style.fontSize = '12px';
+    cat.style.width = 'fit-content';
+
+    const p = document.createElement('p');
+    p.textContent = description || '';
+    p.style.color = '#9aa0a6';
+    p.style.whiteSpace = 'pre-wrap';
+
+    textCol.appendChild(h2);
+    textCol.appendChild(cat);
+    textCol.appendChild(p);
+
+    wrapper.appendChild(imgCol);
+    wrapper.appendChild(textCol);
+
+    body.appendChild(wrapper);
+
+    const onClose = () => closeModal(modal);
+    if (closeBtn) closeBtn.onclick = onClose;
+    modal.addEventListener(
+      'click',
+      (e) => {
+        if (e.target === modal) onClose();
+      },
+      { once: true }
+    );
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        window.removeEventListener('keydown', onKeyDown);
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+  }
+
+  function readFileAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Failed to read file'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function showToast(el, message) {
+    if (!el) return;
+    el.textContent = message;
+    if (message) {
+      el.setAttribute('data-visible', 'true');
+    } else {
+      el.removeAttribute('data-visible');
+    }
+  }
+
+  function hideAdminPanel() {
+    const adminPanel = getEl('adminPanel');
+    if (!adminPanel) return;
+    adminPanel.classList.add('hidden');
+    adminPanel.setAttribute('aria-hidden', 'true');
+    state.isAdminOpen = false;
+    state.isAdminAuthenticated = false;
+  }
+
+  function showAdminPanel() {
+    const adminPanel = getEl('adminPanel');
+    if (!adminPanel) return;
+    adminPanel.classList.remove('hidden');
+    adminPanel.setAttribute('aria-hidden', 'false');
+    state.isAdminOpen = true;
+  }
+
+  function openPasswordModal() {
+    const modal = getEl('passwordModal');
+    if (!modal) return;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    const closeBtn = getEl('passwordModalClose');
+    if (closeBtn) {
+      closeBtn.onclick = () => closePasswordModal();
+    }
+  }
+
+  function closePasswordModal() {
+    const modal = getEl('passwordModal');
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    const errorEl = getEl('adminError');
+    if (errorEl) errorEl.textContent = '';
+    const input = getEl('adminPassword');
+    if (input) input.value = '';
+  }
+
+  function renderAdminSettingsHint() {
+    // Placeholder hook; translations for the hint are handled by applyI18n.
+  }
+
+  function renderAdminFieldsFromStorage() {
+    const { hero, about, contact, projects } = readModel();
+
+    const isHero = getEl('editHeroTitleEn');
+    const isAbout = getEl('editBioEn');
+    const isContact = getEl('editContactEmail');
+    if (!isHero && !isAbout && !isContact) return;
+
+    if (isHero) {
+      getEl('editHeroTitleEn').value = hero.titleEn || '';
+      getEl('editHeroTitleAr').value = hero.titleAr || '';
+      getEl('editHeroSubtitleEn').value = hero.subtitleEn || '';
+      getEl('editHeroSubtitleAr').value = hero.subtitleAr || '';
+
+      const heroName = getEl('heroImageName');
+      if (heroName) heroName.textContent = hero.imageDataUrl ? 'Saved image' : 'None';
+    }
+
+    if (isAbout) {
+      getEl('editBioEn').value = about.bioEn || '';
+      getEl('editBioAr').value = about.bioAr || '';
+
+      getEl('editExpertiseEn').value = (about.expertiseEn || []).join(', ');
+      getEl('editExpertiseAr').value = (about.expertiseAr || []).join(', ');
+
+      const profileName = getEl('profileImageName');
+      if (profileName) profileName.textContent = about.profileImageDataUrl ? 'Saved image' : 'None';
+    }
+
+    if (isContact) {
+      getEl('editContactEmail').value = contact.email || '';
+      getEl('editContactPhone').value = contact.phone || '';
+      getEl('editContactLocation').value = contact.location || '';
+    }
+
+    renderProjectsAdmin(projects);
+  }
+
+  function renderProjectsAdmin(projectsRaw) {
+    const projects = Array.isArray(projectsRaw) ? projectsRaw : [];
+    const container = getEl('projectsList');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    if (projects.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.padding = '16px';
+      empty.style.color = '#bdbdbd';
+      empty.textContent = state.i18nMap['portfolio.empty'] || 'No projects';
+      container.appendChild(empty);
+      return;
+    }
+
+    projects.forEach((p, index) => {
+      const project = {
+        ...createFallbackProject(index),
+        ...p,
+        id: p.id ?? cryptoRandomId(),
+      };
+
+      const card = document.createElement('div');
+      card.className = 'admin-project-card';
+      card.style.padding = '14px';
+      card.style.border = '1px solid rgba(68, 68, 68, 0.9)';
+      card.style.borderRadius = '14px';
+      card.style.marginBottom = '14px';
+      card.style.background = 'rgba(255,255,255,0.02)';
+
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+          <h4 style="color:var(--primary-color);font-size:16px;margin:0;">${index + 1}. ${
+        state.lang === 'ar' ? project.titleAr : project.titleEn
+      }</h4>
+          <button type="button" data-action="delete" style="border:1px solid rgba(255, 77, 77, 0.65);background:rgba(255, 77, 77, 0.12);color:#ffd0d0;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:900;">Delete</button>
+        </div>
+        <div class="form-grid" style="margin:0 0 12px;grid-template-columns:1fr 1fr;">
+          <div class="form-group" style="margin:0;">
+            <label style="font-weight:800;color:#f0f0f0;">${escapeHtml(
+              state.i18nMap['admin.project.titleEn']
+            )}</label>
+            <input type="text" data-field="titleEn" value="${escapeAttr(project.titleEn || '')}" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label style="font-weight:800;color:#f0f0f0;">${escapeHtml(
+              state.i18nMap['admin.project.titleAr']
+            )}</label>
+            <input type="text" data-field="titleAr" value="${escapeAttr(project.titleAr || '')}" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin:0 0 12px;grid-template-columns:1fr 1fr;">
+          <div class="form-group" style="margin:0;">
+            <label style="font-weight:800;color:#f0f0f0;">${escapeHtml(
+              state.i18nMap['admin.project.categoryEn']
+            )}</label>
+            <input type="text" data-field="categoryEn" value="${escapeAttr(project.categoryEn || '')}" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label style="font-weight:800;color:#f0f0f0;">${escapeHtml(
+              state.i18nMap['admin.project.categoryAr']
+            )}</label>
+            <input type="text" data-field="categoryAr" value="${escapeAttr(project.categoryAr || '')}" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin:0 0 12px;grid-template-columns:1fr 1fr;">
+          <div class="form-group" style="margin:0;">
+            <label style="font-weight:800;color:#f0f0f0;">${escapeHtml(
+              state.i18nMap['admin.project.descriptionEn']
+            )}</label>
+            <textarea rows="4" data-field="descriptionEn" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(68, 68, 68, 0.9);border-radius:10px;padding:10px 12px;color:var(--light-text);outline:none;">${escapeText(
+              project.descriptionEn || ''
+            )}</textarea>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label style="font-weight:800;color:#f0f0f0;">${escapeHtml(
+              state.i18nMap['admin.project.descriptionAr']
+            )}</label>
+            <textarea rows="4" data-field="descriptionAr" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(68, 68, 68, 0.9);border-radius:10px;padding:10px 12px;color:var(--light-text);outline:none;">${escapeText(
+              project.descriptionAr || ''
+            )}</textarea>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label style="font-weight:800;color:#f0f0f0;">${escapeHtml(
+            state.i18nMap['admin.project.image']
+          )}</label>
+          <input type="file" accept="image/*" data-field="imageFile" />
+          <small style="display:block;margin-top:6px;color:#bdbdbd;">Current: ${
+            project.imageDataUrl ? 'Saved image' : 'None'
+          }</small>
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" data-action="save" style="border:none;background-color:var(--primary-color);color:var(--dark-bg);padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer;">${
+            state.i18nMap['admin.project.save'] || 'Save Project'
+          }</button>
+          <button type="button" data-action="close" style="border:1px solid rgba(68, 68, 68, 0.9);background:rgba(255, 255, 255, 0.03);color:var(--light-text);padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer;">${
+            state.i18nMap['admin.project.close'] || 'Close'
+          }</button>
+        </div>
+      `;
+
+      card.querySelector('[data-action="delete"]')?.addEventListener('click', () => {
+        const next = readModel().projects.filter((x) => x.id !== project.id);
+        writeModel({ projects: next });
+        renderProjectsAdmin(next);
+      });
+
+      card.querySelector('[data-action="close"]')?.addEventListener('click', () => {
+        // Collapse card by removing it from the DOM; data remains.
+        card.remove();
+      });
+
+      card.querySelector('[data-action="save"]')?.addEventListener('click', async () => {
+        const titleEn = getFieldValue(card, 'titleEn');
+        const titleAr = getFieldValue(card, 'titleAr');
+        const categoryEn = getFieldValue(card, 'categoryEn');
+        const categoryAr = getFieldValue(card, 'categoryAr');
+        const descriptionEn = getFieldValue(card, 'descriptionEn');
+        const descriptionAr = getFieldValue(card, 'descriptionAr');
+
+        const fileInput = card.querySelector('input[data-field="imageFile"]');
+        const file = fileInput?.files?.[0];
+
+        let imageDataUrl = project.imageDataUrl || '';
+        if (file) {
+          imageDataUrl = await readFileAsDataURL(file);
+        }
+
+        const next = readModel().projects.map((x) => {
+          if (x.id !== project.id) return x;
+          return {
+            ...x,
+            titleEn,
+            titleAr,
+            categoryEn,
+            categoryAr,
+            descriptionEn,
+            descriptionAr,
+            imageDataUrl,
+          };
+        });
+
+        // If projects list was empty or id mismatch, fallback to replace by index
+        const hasMatch = next.some((x) => x.id === project.id);
+        const finalProjects = hasMatch
+          ? next
+          : next.concat([
+              {
+                id: project.id,
+                titleEn,
+                titleAr,
+                categoryEn,
+                categoryAr,
+                descriptionEn,
+                descriptionAr,
+                imageDataUrl,
+              },
+            ]);
+
+        writeModel({ projects: finalProjects });
+        renderProjectsAdmin(finalProjects);
+      });
+
+      container.appendChild(card);
+    });
+  }
+
+  function getFieldValue(rootEl, fieldName) {
+    const el = rootEl.querySelector(`[data-field="${fieldName}"]`);
+    if (!el) return '';
+    return el.value ?? '';
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;');
+  }
+
+  function escapeAttr(s) {
+    return escapeHtml(s).replaceAll('\n', ' ');
+  }
+
+  function escapeText(s) {
+    return escapeHtml(s);
+  }
+
+  function setupAdminTabs() {
+    const tabButtons = document.querySelectorAll('.tab-btn[data-tab]');
+    const tabContents = document.querySelectorAll('[data-tab-content]');
+
+    const activate = (tabName) => {
+      tabButtons.forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      tabContents.forEach((content) => {
+        const isActive = content.getAttribute('data-tab-content') === tabName;
+        content.classList.toggle('active', isActive);
+      });
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activate(btn.getAttribute('data-tab'));
+      });
+    });
+
+    // Ensure initial active tab
+    const initial = document.querySelector('.tab-btn[data-tab].active')?.getAttribute('data-tab') || 'hero';
+    activate(initial);
+  }
+
+  function setupEventHandlers() {
+    // Language switching
+    document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('data-lang') === 'ar' ? 'ar' : 'en';
+        setLanguage(next);
+      });
+    });
+
+    // Project modal close button
+    const closeProjectBtn = getEl('projectModalClose');
+    if (closeProjectBtn) {
+      closeProjectBtn.addEventListener('click', () => {
+        const modal = getEl('projectModal');
+        closeModal(modal);
+      });
+    }
+
+    // Admin open / close
+    const openAdminBtn = getEl('openAdminBtn');
+    const closeAdminBtn = getEl('closeAdminBtn');
+    if (openAdminBtn) {
+      openAdminBtn.addEventListener('click', () => {
+        if (state.isAdminAuthenticated) {
+          showAdminPanel();
+          renderAdminFieldsFromStorage();
+          return;
+        }
+        openPasswordModal();
+        setTimeout(() => getEl('adminPassword')?.focus(), 0);
+      });
+    }
+
+    if (closeAdminBtn) {
+      closeAdminBtn.addEventListener('click', () => {
+        hideAdminPanel();
+        closePasswordModal();
+      });
+    }
+
+    // Password modal events
+    const enterAdminBtn = getEl('enterAdminBtn');
+    const cancelPasswordBtn = getEl('cancelPasswordBtn');
+    const passwordInput = getEl('adminPassword');
+    const adminError = getEl('adminError');
+
+    if (cancelPasswordBtn) {
+      cancelPasswordBtn.addEventListener('click', () => closePasswordModal());
+    }
+
+    if (enterAdminBtn && passwordInput) {
+      enterAdminBtn.addEventListener('click', () => {
+        const { password } = readModel();
+        const candidate = String(passwordInput.value || '');
+        if (candidate === password) {
+          state.isAdminAuthenticated = true;
+          closePasswordModal();
+          showAdminPanel();
+          renderAdminFieldsFromStorage();
+        } else {
+          if (adminError) adminError.textContent = state.i18nMap['admin.password.error'];
+        }
+      });
+    }
+
+    // Admin tabs
+    setupAdminTabs();
+
+    // Hero admin
+    const saveHeroBtn = getEl('saveHeroBtn');
+    const heroTitleEn = getEl('editHeroTitleEn');
+    const heroTitleAr = getEl('editHeroTitleAr');
+    const heroSubtitleEn = getEl('editHeroSubtitleEn');
+    const heroSubtitleAr = getEl('editHeroSubtitleAr');
+    const heroImageInput = getEl('editHeroImage');
+    const resetHeroImageBtn = getEl('resetHeroImageBtn');
+
+    if (saveHeroBtn) {
+      saveHeroBtn.addEventListener('click', () => {
+        const current = readModel();
+        const hero = current.hero;
+
+        hero.titleEn = heroTitleEn?.value ?? hero.titleEn;
+        hero.titleAr = heroTitleAr?.value ?? hero.titleAr;
+        hero.subtitleEn = heroSubtitleEn?.value ?? hero.subtitleEn;
+        hero.subtitleAr = heroSubtitleAr?.value ?? hero.subtitleAr;
+
+        writeModel({ hero });
+        renderHeroFromStorage();
+      });
+    }
+
+    if (heroImageInput) {
+      heroImageInput.addEventListener('change', async () => {
+        const file = heroImageInput.files?.[0];
+        if (!file) return;
+        const dataUrl = await readFileAsDataURL(file);
+        const current = readModel();
+        writeModel({ hero: { ...current.hero, imageDataUrl: dataUrl } });
+        const nameEl = getEl('heroImageName');
+        if (nameEl) nameEl.textContent = file.name || 'Saved image';
+        renderHeroFromStorage();
+      });
+    }
+
+    if (resetHeroImageBtn) {
+      resetHeroImageBtn.addEventListener('click', () => {
+        const current = readModel();
+        writeModel({ hero: { ...current.hero, imageDataUrl: '' } });
+        const nameEl = getEl('heroImageName');
+        if (nameEl) nameEl.textContent = 'None';
+        renderHeroFromStorage();
+      });
+    }
+
+    // About admin
+    const saveAboutBtn = getEl('saveAboutBtn');
+    const editBioEn = getEl('editBioEn');
+    const editBioAr = getEl('editBioAr');
+    const editExpertiseEn = getEl('editExpertiseEn');
+    const editExpertiseAr = getEl('editExpertiseAr');
+    const editProfileImageInput = getEl('editProfileImage');
+    const resetProfileImageBtn = getEl('resetProfileImageBtn');
+
+    if (saveAboutBtn) {
+      saveAboutBtn.addEventListener('click', () => {
+        const current = readModel();
+        const about = current.about;
+        about.bioEn = editBioEn?.value ?? about.bioEn;
+        about.bioAr = editBioAr?.value ?? about.bioAr;
+
+        about.expertiseEn = parseCommaList(editExpertiseEn?.value);
+        about.expertiseAr = parseCommaList(editExpertiseAr?.value);
+
+        writeModel({ about });
+        renderAboutFromStorage();
+      });
+    }
+
+    if (editProfileImageInput) {
+      editProfileImageInput.addEventListener('change', async () => {
+        const file = editProfileImageInput.files?.[0];
+        if (!file) return;
+        const dataUrl = await readFileAsDataURL(file);
+        const current = readModel();
+        writeModel({ about: { ...current.about, profileImageDataUrl: dataUrl } });
+
+        const nameEl = getEl('profileImageName');
+        if (nameEl) nameEl.textContent = file.name || 'Saved image';
+        renderAboutFromStorage();
+      });
+    }
+
+    if (resetProfileImageBtn) {
+      resetProfileImageBtn.addEventListener('click', () => {
+        const current = readModel();
+        writeModel({ about: { ...current.about, profileImageDataUrl: '' } });
+        const nameEl = getEl('profileImageName');
+        if (nameEl) nameEl.textContent = 'None';
+        renderAboutFromStorage();
+      });
+    }
+
+    // Contact admin
+    const saveContactBtn = getEl('saveContactBtn');
+    const editContactEmail = getEl('editContactEmail');
+    const editContactPhone = getEl('editContactPhone');
+    const editContactLocation = getEl('editContactLocation');
+
+    if (saveContactBtn) {
+      saveContactBtn.addEventListener('click', () => {
+        const current = readModel();
+        const contact = current.contact;
+        contact.email = editContactEmail?.value ?? contact.email;
+        contact.phone = editContactPhone?.value ?? contact.phone;
+        contact.location = editContactLocation?.value ?? contact.location;
+        writeModel({ contact });
+        renderContactFromStorage();
+      });
+    }
+
+    // Projects admin
+    const addNewProjectBtn = getEl('addNewProjectBtn');
+    if (addNewProjectBtn) {
+      addNewProjectBtn.addEventListener('click', () => {
+        const current = readModel();
+        const next = Array.isArray(current.projects) ? current.projects.slice() : [];
+        next.push(createFallbackProject(next.length));
+        writeModel({ projects: next });
+        renderProjectsAdmin(next);
+      });
+    }
+
+    // Settings admin
+    const savePasswordBtn = getEl('savePasswordBtn');
+    const resetAllBtn = getEl('resetAllBtn');
+    const adminPasswordInput = getEl('adminPasswordInput');
+
+    if (savePasswordBtn) {
+      savePasswordBtn.addEventListener('click', () => {
+        const nextPass = String(adminPasswordInput?.value || '').trim();
+        if (!nextPass) return;
+        writeModel({ password: nextPass });
+        if (adminPasswordInput) adminPasswordInput.value = '';
+      });
+    }
+
+    if (resetAllBtn) {
+      resetAllBtn.addEventListener('click', () => {
+        const keys = [
+          STORAGE_KEYS.lang,
+          STORAGE_KEYS.password,
+          STORAGE_KEYS.hero,
+          STORAGE_KEYS.about,
+          STORAGE_KEYS.contact,
+          STORAGE_KEYS.projects,
+          STORAGE_KEYS.contactMessages,
+        ];
+        keys.forEach((k) => localStorage.removeItem(k));
+        state.isAdminAuthenticated = false;
+        closePasswordModal();
+        hideAdminPanel();
+
+        // Reset to defaults visually
+        localStorage.setItem(STORAGE_KEYS.lang, 'en');
+        setLanguage('en');
+      });
+    }
+
+    // Contact form
+    const contactForm = getEl('contactForm');
+    const contactStatus = getEl('contactStatus');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = String(getEl('contactName')?.value || '').trim();
+        const email = String(getEl('contactEmailInput')?.value || '').trim();
+        const subject = String(getEl('contactSubject')?.value || '').trim();
+        const message = String(getEl('contactMessage')?.value || '').trim();
+
+        if (!name || !email || !subject || !message) {
+          const txt = state.lang === 'ar'
+            ? 'يرجى تعبئة جميع الحقول.'
+            : 'Please fill out all fields.';
+          showToast(contactStatus, txt);
+          return;
+        }
+
+        const payload = { name, email, subject, message, createdAt: new Date().toISOString() };
+        const currentRaw = getStored(STORAGE_KEYS.contactMessages);
+        const currentList = currentRaw ? safeParseJSON(currentRaw, []) : [];
+        const nextList = Array.isArray(currentList) ? currentList.concat([payload]).slice(-50) : [payload];
+
+        localStorage.setItem(STORAGE_KEYS.contactMessages, JSON.stringify(nextList));
+        showToast(contactStatus, state.i18nMap['admin.contact.sent'] ?? 'Message saved locally.');
+        contactForm.reset();
+        setTimeout(() => {
+          showToast(contactStatus, '');
+        }, 2500);
+      });
+    }
+
+    // Password modal close on ESC handled globally below
+    const passwordModal = getEl('passwordModal');
+    if (passwordModal) {
+      passwordModal.addEventListener('click', (e) => {
+        if (e.target === passwordModal) closePasswordModal();
+      });
+    }
+
+    // Global ESC for modals
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const projModal = getEl('projectModal');
+      if (projModal && projModal.classList.contains('active')) closeModal(projModal);
+
+      const passModal = getEl('passwordModal');
+      if (passModal && passModal.classList.contains('active')) closePasswordModal();
+    });
+  }
+
+  function init() {
+    // Initial language from storage
+    const storedLang = getStored(STORAGE_KEYS.lang);
+    const initialLang = storedLang === 'ar' ? 'ar' : 'en';
+    state.lang = initialLang;
+    state.i18nMap = TRANSLATIONS[initialLang];
+
+    setDirAndClass(initialLang);
+    applyI18n();
+
+    // Initial renders
+    renderHeroFromStorage();
+    renderAboutFromStorage();
+    renderContactFromStorage();
+    renderPortfolioFromStorage();
+
+    // Make sure modals are not active
+    const projectModal = getEl('projectModal');
+    if (projectModal) {
+      projectModal.classList.remove('active');
+      projectModal.setAttribute('aria-hidden', 'true');
+    }
+
+    const passwordModal = getEl('passwordModal');
+    if (passwordModal) {
+      passwordModal.classList.remove('active');
+      passwordModal.setAttribute('aria-hidden', 'true');
+    }
+
+    setupEventHandlers();
+
+    // If default admin panel already open (shouldn't), correct it
+    renderAdminSettingsHint();
+  }
+
+  // Wait DOM
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

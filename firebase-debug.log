@@ -1,0 +1,28 @@
+[debug] [2026-05-03T15:00:28.957Z] ----------------------------------------------------------------------
+[debug] [2026-05-03T15:00:28.960Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\MSI\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js projects:create portfolio-dev-2026 --display-name portfolio-dev-2026
+[debug] [2026-05-03T15:00:28.960Z] CLI Version:   15.16.0
+[debug] [2026-05-03T15:00:28.960Z] Platform:      win32
+[debug] [2026-05-03T15:00:28.961Z] Node Version:  v24.15.0
+[debug] [2026-05-03T15:00:28.961Z] Time:          Sun May 03 2026 08:00:28 GMT-0700 (Pacific Daylight Time)
+[debug] [2026-05-03T15:00:28.961Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-05-03T15:00:28.974Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-05-03T15:00:28.975Z] > authorizing via signed-in user (ibrahimabdulilah69@gmail.com)
+[debug] [2026-05-03T15:00:28.979Z] Checked if tokens are valid: true, expires at: 1777823843128
+[debug] [2026-05-03T15:00:28.979Z] Checked if tokens are valid: true, expires at: 1777823843128
+[debug] [2026-05-03T15:00:28.980Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2026-05-03T15:00:28.980Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"portfolio-dev-2026","name":"portfolio-dev-2026"}
+[debug] [2026-05-03T15:00:30.913Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 200
+[debug] [2026-05-03T15:00:30.913Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"name":"operations/create_project.global.5482671315386637495"}
+[debug] [2026-05-03T15:00:30.914Z] Checked if tokens are valid: true, expires at: 1777823843128
+[debug] [2026-05-03T15:00:30.914Z] Checked if tokens are valid: true, expires at: 1777823843128
+[debug] [2026-05-03T15:00:30.914Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5482671315386637495 [none]
+[debug] [2026-05-03T15:00:31.742Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5482671315386637495 200
+[debug] [2026-05-03T15:00:31.742Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.5482671315386637495 {"name":"operations/create_project.global.5482671315386637495","metadata":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.ProjectCreationStatus","ready":true},"done":true,"error":{"code":9,"message":"Callers must accept Terms of Service","details":[{"@type":"type.googleapis.com/google.rpc.PreconditionFailure","violations":[{"type":"TOS","subject":"cloud","description":"Callers must accept Terms of Service"}]}]}}
+[debug] [2026-05-03T15:00:31.743Z] FirebaseError: Callers must accept Terms of Service
+    at OperationPoller.poll (C:\Users\MSI\AppData\Roaming\npm\node_modules\firebase-tools\lib\operation-poller.js:25:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async createCloudProject (C:\Users\MSI\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:237:29)
+    at async createFirebaseProjectAndLog (C:\Users\MSI\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:102:9)
+[error] 
+[error] Error: Failed to create project. See firebase-debug.log for more info.
